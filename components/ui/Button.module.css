@@ -1,0 +1,46 @@
+.button {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.95rem;
+  min-width: 20.6rem;
+  height: 3.6rem;
+  padding: 0 1.1rem;
+  overflow: hidden;
+  font-size: var(--fs-button);
+  font-weight: 500;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: color 0.45s var(--ease);
+}
+/* Hover: a wine-red panel wipes across from the left. */
+.button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--wine-dark);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.55s var(--ease);
+}
+.button:hover::before { transform: scaleX(1); transform-origin: left; }
+
+.button svg { width: 1.45rem; transition: transform 0.45s var(--ease); }
+.button:hover svg:last-child { transform: translateX(0.4rem); }
+
+/* Variants change colour only, so every button on the site keeps the same size. */
+.solid { background: var(--wine); color: #fff; }
+.outline { border: 1px solid var(--line); color: var(--wine); }
+.light { background: #fff; color: var(--wine); }
+.outline:hover, .light:hover { color: #fff; }
+
+@media (max-width: 1199px) {
+  .button { min-width: 21rem; height: 4.8rem; padding: 0 2rem; }
+}
+@media (max-width: 767px) {
+  .button { width: 100%; padding: 0 1.2rem; }
+}

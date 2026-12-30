@@ -1,0 +1,5 @@
+.rosette { overflow: visible; }
+.line { fill: none; stroke: var(--wine); stroke-opacity: 0.3; stroke-width: 1; }
+.ribbon { fill: var(--wine); fill-opacity: 0.36; }
+.wave { fill: none; stroke: #97576a; stroke-width: 1.7; }
+.cross { fill: var(--wine); }

@@ -1,0 +1,41 @@
+.hero { margin: 0 var(--edge); border: 1px solid var(--line); border-top: 0; }
+.main { position: relative; height: 64.2rem; }
+.copy { position: absolute; left: 9.28rem; top: 13rem; }
+.eyebrow { margin: 0 0 2.17rem 0; }
+.copy h1 { width: 62rem; }
+.text { width: 57rem; margin-top: 2.76rem; color: var(--body); font-size: var(--fs-lead); }
+.actions { display: flex; gap: 2.25rem; margin-top: 3.27rem; }
+.rosette { position: absolute; left: 72.65rem; top: 5.13rem; width: 53.9rem; }
+
+.pillars { display: grid; grid-template-columns: 30.35rem 35rem 34.6rem 1fr; height: 18.8rem; border-top: 1px solid var(--line); text-align: center; }
+.pillars li + li { border-left: 1px solid var(--line); }
+.pillars li > div { padding-top: 6.1rem; }
+.pillars h2 { color: var(--wine); font-size: var(--fs-subtitle); font-weight: 600; line-height: var(--lh-title); }
+.pillars h2, .pillars p { position: relative; }
+.pillars li:nth-child(1) h2 { left: var(--offset-pillar-1-title); }
+.pillars li:nth-child(2) p { left: var(--offset-pillar-2-text); }
+.pillars li:nth-child(3) > div { translate: var(--offset-pillar-3); }
+.pillars li:nth-child(4) > div { translate: var(--offset-pillar-4); }
+.pillars p { margin-top: 1.3rem; color: var(--body); font-size: var(--fs-small); font-weight: 500; line-height: var(--lh-text); text-transform: uppercase; white-space: nowrap; }
+
+@media (max-width: 1199px) {
+  .hero { margin: 0; border-inline: 0; }
+  .main { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; gap: 3rem; height: auto; padding: 7rem var(--gutter); }
+  .copy, .rosette { position: static; width: auto; }
+  .copy h1, .text { width: auto; }
+  .rosette { width: 100%; }
+  .actions { flex-wrap: wrap; gap: 1.4rem; }
+  .pillars { grid-template-columns: 1fr 1fr; height: auto; }
+  .pillars li:nth-child(n) > div { translate: none; }
+  .pillars li:nth-child(n) :is(h2, p) { left: 0; }
+  .pillars li > div { padding: 3.6rem 1rem; }
+  .pillars li:nth-child(3) { border-left: 0; }
+  .pillars li:nth-child(n + 3) { border-top: 1px solid var(--line); }
+}
+@media (max-width: 767px) {
+  .main { grid-template-columns: 1fr; padding-block: 5.6rem; gap: 4.8rem; }
+  .rosette { max-width: 42rem; margin-inline: auto; }
+  .eyebrow { margin-left: 0; }
+  .pillars li > div { padding: 2.8rem 1rem; }
+  .pillars p { margin-top: 0.8rem; font-size: 1.2rem; white-space: normal; text-wrap: balance; }
+}

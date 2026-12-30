@@ -1,0 +1,20 @@
+.promises { padding: var(--pad-top) 0 var(--pad-bottom); text-align: center; }
+.title { margin-top: 2.1rem; }
+.items { display: grid; grid-template-columns: repeat(3, 41.65rem); margin: 8.4rem 0 0 8.3rem; }
+.items li { position: relative; }
+.items li + li::before { content: ''; position: absolute; left: 0; bottom: -1.6rem; width: 1px; height: 10.4rem; background: var(--wine-dark); }
+.number { display: inline-block; padding: 0 0.05em 0.12em; background: var(--numeral); background-clip: text; color: transparent; font-family: var(--font-display); font-size: 13rem; font-weight: 700; line-height: 1; }
+.items li:nth-child(3) .number { translate: 0 -1.1rem; } /* the 3 hangs low: keep it clear of the title */
+.items h3 { margin-top: -1.2rem; color: var(--wine); font-size: var(--fs-title); font-weight: 600; line-height: var(--lh-title); }
+.items p { width: 33rem; margin: 0.9rem auto 0; color: #111; }
+
+@media (max-width: 1199px) {
+  .promises { padding: var(--pad-top) var(--gutter) var(--pad-bottom); }
+  .items { grid-template-columns: repeat(3, 1fr); margin: 5rem 0 0; }
+  .items p { width: auto; padding-inline: 1.6rem; }
+  .number { font-size: 10rem; }
+}
+@media (max-width: 767px) {
+  .items { grid-template-columns: 1fr; gap: 4rem; }
+  .items li + li::before { display: none; }
+}

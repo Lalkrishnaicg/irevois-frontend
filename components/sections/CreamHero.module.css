@@ -1,0 +1,21 @@
+.hero { position: relative; overflow: hidden; height: 68.8rem; background: var(--cream); text-align: center; }
+/* Only the upper half shows: the centre of the rosette sits on the bottom edge. */
+.rosette { position: absolute; left: 50%; top: 100%; width: 90.4rem; opacity: 0.2; translate: -50% -50%; }
+.rosette svg { display: block; width: 100%; }
+.rosette [data-cross] { display: none; }
+.copy { position: relative; padding-top: 12.9rem; }
+.title { width: 66rem; margin: 1.7rem auto 0; }
+.text { width: 55rem; margin: 3rem auto 0; color: var(--body); font-size: var(--fs-lead); }
+.actions { display: flex; justify-content: center; gap: 2.45rem; margin-top: 4rem; }
+
+@media (max-width: 1199px) {
+  .hero { height: auto; }
+  .copy { padding: 8rem var(--gutter) 24rem; }
+  .title, .text { width: auto; max-width: 66rem; }
+  .text { max-width: 55rem; }
+  .actions { flex-wrap: wrap; gap: 1.4rem; }
+}
+@media (max-width: 767px) {
+  .copy { padding: 5.6rem var(--gutter) 16rem; }
+  .rosette { width: 60rem; }
+}

@@ -1,0 +1,4 @@
+.icon { display: block; flex: none; overflow: visible; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+.gradient g { stroke: var(--icon-paint); }
+.planeFill { fill: #8fb0dc; stroke: none; }
+.fill { fill: currentColor; stroke: none; }

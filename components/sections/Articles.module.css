@@ -1,0 +1,21 @@
+.articles { padding: var(--pad-top) 14.35rem var(--pad-bottom); }
+/* The space above belongs to the section before, so jumping here needs a little of its own. */
+.articles { scroll-margin-top: 4rem; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7.2rem 2.8rem; }
+
+.pages { display: flex; justify-content: center; align-items: center; gap: 0.8rem; margin-top: 8rem; font-size: var(--fs-lead); }
+.pages a { display: flex; align-items: center; justify-content: center; min-width: 4.4rem; height: 4.4rem; color: var(--body); text-transform: uppercase; transition: color 0.3s; }
+.pages a:hover, .pages [aria-current] { color: var(--wine); }
+.pages [aria-current] { text-decoration: underline; text-underline-offset: 0.5rem; font-weight: 600; }
+.pages .next { gap: 0.8rem; margin-left: 0.8rem; }
+.next svg { width: 1.8rem; transition: transform 0.45s var(--ease); }
+.next:hover svg { transform: translateX(0.4rem); }
+
+@media (max-width: 1199px) {
+  .articles { padding: var(--pad-top) var(--gutter) var(--pad-bottom); }
+  .grid { grid-template-columns: 1fr 1fr; gap: 5.6rem 2.8rem; }
+  .pages { margin-top: 6rem; }
+}
+@media (max-width: 767px) {
+  .grid { grid-template-columns: 1fr; row-gap: 4.8rem; }
+}

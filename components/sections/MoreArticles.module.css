@@ -1,0 +1,13 @@
+.more { background: var(--cream); }
+.inner { padding: var(--pad-top) 14.35rem var(--pad-bottom); }
+.header { display: flex; align-items: center; justify-content: space-between; gap: 3rem; margin-bottom: 6rem; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5.6rem 2.8rem; }
+
+@media (max-width: 1199px) {
+  .inner { padding: var(--pad-top) var(--gutter) var(--pad-bottom); }
+  .header { margin-bottom: 4.8rem; }
+}
+@media (max-width: 767px) {
+  .header { display: block; margin-bottom: 3.4rem; }
+  .header a { margin-top: 2.4rem; }
+}

@@ -1,0 +1,72 @@
+/* Brand tokens. Change a colour or size here and it changes across the site. */
+:root {
+  --wine: #640b1f;
+  --wine-dark: #3e0713;
+  --ink: #1c1c1c;
+  --body: #4d4d4d;
+  --line: #a98a92;
+  --line-card: #b58c97;
+  --cream: #fbf8f3;
+  --blush: #f3ebed;
+
+  --panel: linear-gradient(135deg, #640b1f, #170408 51%);
+  --footer: linear-gradient(164.5deg, #4c0915, #1b040a 71%);
+  --numeral: linear-gradient(135deg, #640b1f 15%, #170408 85%);
+  --card-bar: linear-gradient(90deg, #5b0d23, #c71e4f);
+
+  --font-display: var(--font-cormorant), 'Cormorant Garamond', Georgia, serif;
+  --font-body: var(--font-inter), Inter, system-ui, sans-serif;
+  --font-footer: var(--font-manrope), Manrope, system-ui, sans-serif;
+
+  /*
+   * Type scale. 1rem = 10px on the 1512px design frame; max() stops text getting too small on laptops.
+   * Weights: display headings 400, titles 600, labels 600, buttons 500, all running text 400.
+   */
+  --fs-heading: 6.2rem;                /* h1, h2 */
+  --fs-quote: 5.4rem;
+  --fs-title: 3.6rem;                  /* card and item titles */
+  --fs-subtitle: 2.8rem;               /* titles in dense grids */
+  --fs-stat: 5.6rem;
+  --fs-lead: max(1.6rem, 15px);        /* intro paragraphs */
+  --fs-body: max(1.5rem, 14px);
+  --fs-small: max(1.4rem, 13px);       /* captions, dates, footer */
+  --fs-label: max(1.4rem, 12px);       /* small labels above headings, menu */
+  --fs-button: max(1.3rem, 12px);
+  --fs-micro: max(1.2rem, 11px);       /* top strip only */
+  --lh-text: 1.6;
+  --lh-title: 1.18;
+
+  /* Space above and below every section. */
+  --section: 14rem;
+  --pad-top: var(--section);
+  --pad-bottom: var(--section);
+
+  --ease: cubic-bezier(0.22, 0.8, 0.24, 1);
+  --gutter: 2.4rem;
+  --edge: 10.7rem;            /* left and right edge of the content on desktop */
+  --top-strip-height: 4.2rem; /* offices and languages; scrolls away */
+  --closing-height: 31rem;    /* closing band above the footer */
+  --header-height: 11.5rem;   /* logo and menu bar; stays fixed. Also update scroll-padding-top in globals.css */
+}
+
+@media (max-width: 1199px) {
+  :root {
+    --fs-heading: clamp(3.8rem, 6vw, 5.6rem);
+    --fs-quote: clamp(3.2rem, 5.2vw, 4.8rem);
+    --fs-title: 3.2rem;
+    --fs-subtitle: 2.8rem;
+    --fs-stat: 4.6rem;
+    --fs-lead: 1.7rem;
+    --fs-body: 1.6rem;
+    --fs-small: 1.4rem;
+    --fs-label: 1.3rem;
+    --fs-button: 1.4rem;
+    --fs-micro: 1.1rem;
+    --section: 10rem;
+    --gutter: clamp(2rem, 5vw, 5.6rem);
+    --header-height: 8rem;
+  }
+}
+@media (max-width: 767px) {
+  :root { --section: 7.2rem; }
+}

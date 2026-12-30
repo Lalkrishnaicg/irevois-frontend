@@ -1,0 +1,19 @@
+.policy { padding: 10rem 14.35rem var(--pad-bottom); }
+.eyebrow { margin-bottom: 2.17rem; }
+.text { max-width: 72rem; margin-top: 2.8rem; color: var(--body); font-size: var(--fs-lead); }
+.draft { max-width: 72rem; margin-top: 3.2rem; padding: 1.6rem 2rem; border-left: 2px solid var(--wine); background: var(--cream); color: var(--wine); font-size: var(--fs-body); }
+.policy header + div { margin-top: 7rem; }
+
+.others { margin-top: 2.8rem; padding-top: 2.8rem; border-top: 1px solid rgb(100 11 31 / 0.16); }
+.others p { margin-bottom: 1rem; color: var(--wine); font-weight: 600; text-transform: uppercase; }
+.others a { display: block; padding: 0.9rem 0; color: var(--body); line-height: 1.45; transition: color 0.3s; }
+.others a:hover { color: var(--wine); }
+
+@media (max-width: 1199px) {
+  .policy { padding: 7.2rem var(--gutter) var(--pad-bottom); }
+}
+@media (max-width: 767px) {
+  .policy { padding-top: 5.6rem; }
+  .policy header + div { margin-top: 4.8rem; }
+  .others { margin-top: 4.8rem; font-size: var(--fs-small); }
+}

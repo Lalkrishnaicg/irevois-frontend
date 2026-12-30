@@ -1,0 +1,4 @@
+.eyebrow { color: var(--label-color, var(--wine)); font-size: var(--fs-label); font-weight: 600; line-height: 1.2; text-transform: uppercase; }
+.plain { text-transform: none; }
+.dash { display: flex; align-items: center; gap: 0.6rem; }
+.dash::before { content: ''; width: 2.8rem; height: 1px; background: currentColor; }

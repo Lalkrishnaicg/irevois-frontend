@@ -1,0 +1,19 @@
+/* Shares one gradient with the footer below it: see Footer.module.css. The footer is 61.8rem tall. */
+.closing { background: var(--footer) top / 100% calc(var(--closing-height) + 61.8rem) no-repeat; color: #fff; }
+.inner { height: var(--closing-height); padding: 7.4rem 0 0 11.4rem; }
+.inner::after { content: ''; position: absolute; left: 8.05rem; right: 11.3rem; top: 29.1rem; height: 1px; background: rgb(255 255 255 / 0.25); }
+.eyebrow { margin: 0 0 2.3rem 0.7rem; }
+.text { margin: 2.5rem 0 0 0.6rem; font-size: var(--fs-lead); }
+.button { position: absolute; left: 117.7rem; top: 14rem; }
+
+@media (max-width: 1199px) {
+  .closing { background: linear-gradient(180deg, #4c0915, #1b040a); }
+  .inner { display: flex; align-items: center; justify-content: space-between; gap: 4rem; height: auto; padding: 8rem var(--gutter); }
+  .inner::after { left: var(--gutter); right: var(--gutter); top: auto; bottom: 0; }
+  .eyebrow, .text { margin-left: 0; }
+  .button { position: relative; left: auto; top: auto; flex: none; }
+}
+@media (max-width: 767px) {
+  .inner { display: block; padding-block: 6.4rem; }
+  .button { margin-top: 3.2rem; }
+}

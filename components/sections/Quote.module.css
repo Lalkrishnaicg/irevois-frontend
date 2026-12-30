@@ -1,0 +1,38 @@
+.quote { overflow-x: clip; padding: var(--pad-top) 0 var(--pad-bottom); text-align: center; }
+.seal { position: relative; left: -0.05rem; width: 13.64rem; margin-inline: auto; }
+.seal img { display: block; width: 100%; height: auto; }
+.text { position: relative; left: 1.05rem; width: 110rem; margin: 6.5rem auto 0; color: #000; font-family: var(--font-display); font-size: var(--fs-quote); font-style: italic; font-weight: 500; line-height: 1.15; }
+.author { position: relative; left: 0.6rem; margin-top: 3.4rem; color: var(--wine); }
+
+.alone .text { left: 0; margin-top: 3.3rem; }
+.alone .author { margin-top: 4.3rem; }
+
+/* A warm glow behind the seal keeps the dark wax clear of the dark ground. */
+.band { overflow: hidden; background: radial-gradient(60rem 46rem at 50% 30%, #8a1a33, transparent 72%), linear-gradient(135deg, #640b1f, #170408 85%); }
+.band .text, .band .author { color: #fff; }
+.apart .values { margin-top: 0; }
+
+.values { display: grid; grid-template-columns: repeat(3, 42.12rem); margin: 12.5rem 0 0 11.4rem; }
+.values li { position: relative; }
+.icon { display: grid; justify-items: center; align-items: start; height: 13.1rem; color: var(--wine); }
+.icon svg { width: 7.95rem; margin-top: 1.1rem; }
+.layers svg { width: 9rem; margin-top: 1.4rem; }
+.key svg { width: 6.6rem; }
+.icon.key svg { margin-top: 0; }
+.values li + li::before { content: ''; position: absolute; left: 0; top: 14.2rem; width: 1px; height: 10.5rem; background: var(--wine); }
+.copy h3 { position: relative; left: -0.45rem; color: var(--wine); font-size: var(--fs-title); font-weight: 600; line-height: var(--lh-title); padding-top: 0; }
+.copy p { width: 33rem; margin: 0.95rem auto 0; color: #111; }
+
+@media (max-width: 1199px) {
+  .quote { padding: var(--pad-top) var(--gutter) var(--pad-bottom); }
+  .text { left: 0; width: auto; line-height: 1.3; margin-top: 4.8rem; }
+  .author, .copy h3 { left: 0; }
+  .values { grid-template-columns: repeat(3, 1fr); margin: 7rem 0 0; }
+  .apart .values { margin-top: 0; }
+  .copy p { width: auto; padding-inline: 1.6rem; }
+}
+@media (max-width: 767px) {
+  .values { grid-template-columns: 1fr; gap: 5.6rem; }
+  .values li + li::before { display: none; }
+  .icon { height: 11.5rem; }
+}

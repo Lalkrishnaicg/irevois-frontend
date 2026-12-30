@@ -1,0 +1,26 @@
+.blogs { padding: var(--pad-top) var(--edge) var(--pad-bottom); }
+.header { margin-bottom: 9.45rem; }
+.eyebrow { margin-bottom: 1.98rem; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 5rem; }
+.card { display: block; }
+.image { height: 34.85rem; }
+.image img { transition: scale 1.2s var(--ease); }
+a.card:hover img { scale: 1.04; }
+.copy { width: 34rem; padding-top: 2.5rem; }
+.copy p { color: var(--wine); font-size: var(--fs-small); }
+.copy h3 { margin-top: 1rem; color: var(--wine); font-size: var(--fs-subtitle); font-weight: 600; line-height: var(--lh-title); }
+.more { margin-top: 11.2rem; text-align: center; }
+
+@media (max-width: 1199px) {
+  .blogs { padding: var(--pad-top) var(--gutter) var(--pad-bottom); }
+  .header { margin-bottom: 5rem; }
+  .eyebrow { margin-left: 0; }
+  .grid { grid-template-columns: repeat(3, 1fr); column-gap: 2.4rem; }
+  .image { height: auto; aspect-ratio: 401 / 348; }
+  .copy { width: auto; }
+  .more { width: auto; margin-top: 6rem; }
+}
+@media (max-width: 767px) {
+  .header { margin-bottom: 3.4rem; }
+  .more { margin-top: 4rem; }
+}

@@ -1,0 +1,115 @@
+@import './tokens.css';
+@import './design-offsets.css';
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; padding: 0; }
+
+html {
+  font-size: 62.5%;
+  -webkit-text-size-adjust: 100%;
+  /* Keeps jump targets clear of the fixed header. Same numbers as --header-height, but in em: Safari misreads rem here. */
+  scroll-padding-top: 11.5em;
+  overflow-x: clip;
+}
+@media (max-width: 1199px) {
+  html { scroll-padding-top: 8em; }
+}
+/* Between 1200 and 1512px the whole design scales down in proportion. */
+@media (min-width: 1200px) {
+  html { font-size: min(62.5%, calc(100vw / 151.2)); }
+}
+
+body {
+  overflow-x: clip;
+  background: #fff;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a { color: inherit; text-decoration: none; }
+ul, ol { list-style: none; }
+img, svg { max-width: 100%; }
+button { border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 500; text-wrap: wrap; }
+p { text-wrap: pretty; } /* avoids a single word on the last line */
+
+:focus-visible { outline: 2px solid var(--wine); outline-offset: 4px; }
+[data-dark] :focus-visible { outline-color: #fff; }
+[data-dark] { --label-color: #fff; }
+
+/* The 1512px design frame, centred on larger screens. */
+.frame { position: relative; width: 100%; max-width: 151.2rem; margin-inline: auto; }
+
+/*
+ * White sections in a row share one gap: only the first keeps its top space.
+ * The .pin-spacer lines cover the Journey section, which the pin animation wraps in an extra div.
+ */
+[data-white] + [data-white],
+[data-white] + .pin-spacer > [data-white],
+.pin-spacer:has(> [data-white]) + [data-white] { --pad-top: 0rem; }
+
+.heading {
+  color: var(--label-color, var(--wine));
+  font-family: var(--font-display);
+  font-size: var(--fs-heading);
+  font-weight: 400;
+  line-height: 1;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link { position: absolute; left: 1.6rem; top: -10rem; z-index: 100; padding: 1.2rem 2rem; background: var(--wine); color: #fff; }
+.skip-link:focus { top: 1.6rem; }
+
+/* Room inside the line masks so tall letters and descenders are not cut. */
+.split-line-mask { margin: 0 -0.1em -0.38em; padding: 0.12em 0.1em 0.26em; }
+.split-line-mask:first-child { margin-top: -0.12em; }
+.split-line-mask:last-child { margin-bottom: -0.26em; }
+
+/* First-screen items wait for their entrance. The fallback shows them if scripts never load. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-hero-intro] { visibility: hidden; animation: show-anyway 0s 4s forwards; }
+}
+@keyframes show-anyway { to { visibility: visible; } }
+
+/* Text links: the underline is drawn from the left. */
+.link { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 0.4s var(--ease); }
+a.link:hover, a.link[aria-current='page'] { background-size: 100% 1px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
+
+/*
+ * On phones a list with this class becomes one row to swipe through. The next card shows at the edge as a hint.
+ * Larger screens keep the layout the section gives it.
+ */
+@media (max-width: 767px) {
+  :is(ul, ol).swipe {
+    display: flex;
+    gap: 1.6rem;
+    width: auto;
+    margin-inline: calc(-1 * var(--gutter));
+    padding: 0.6rem var(--gutter);
+    overflow: auto hidden;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: thin;
+    scrollbar-color: var(--line) transparent;
+  }
+  .swipe > li { flex: 0 0 min(82%, 34rem); min-width: 0; scroll-snap-align: start; }
+}
+@media (max-width: 767px) and (pointer: coarse) {
+  :is(ul, ol).swipe { scrollbar-width: none; }
+}

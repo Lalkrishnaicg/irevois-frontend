@@ -1,0 +1,37 @@
+.section { background: #fff; }
+.journey { display: flex; justify-content: space-between; padding: var(--pad-top) var(--edge) var(--pad-bottom); }
+.copy { width: 56rem; padding-top: 3rem; }
+.eyebrow { margin-bottom: 1.86rem; }
+.text { width: 51.5rem; margin-top: 3.6rem; color: var(--body); font-size: var(--fs-lead); }
+
+.cards { display: grid; gap: 2.4rem; width: 52rem; }
+.card { position: relative; height: 32.35rem; padding: 0 0 0 6.1rem; border: 1px solid var(--line-card); border-bottom: 0; background: #fff; }
+.card::after { content: ''; position: absolute; inset: auto -1px 0; height: 0.35rem; background: var(--card-bar); }
+.number { position: absolute; right: 3.35rem; top: -0.2rem; color: #eee4e5; font-family: var(--font-display); font-size: 17.8rem; font-weight: 700; line-height: 7.3rem; height: 7.3rem; }
+.icon { position: absolute; left: 6.1rem; top: 2.75rem; width: 8.2rem; height: 7.5rem; color: var(--wine); }
+.card h3 { padding-top: 11.7rem; color: var(--wine); font-size: var(--fs-title); font-weight: 600; line-height: var(--lh-title); white-space: nowrap; }
+.card p { width: 30.8rem; margin-top: 2.8rem; color: #111; }
+
+@media (min-width: 1200px) and (prefers-reduced-motion: no-preference) {
+  .cards { gap: 0; align-self: flex-start; }
+  .card { grid-area: 1 / 1; }
+  .card + .card { visibility: hidden; }
+}
+@media (max-width: 1199px) {
+  .journey { display: block; padding: var(--pad-top) var(--gutter) var(--pad-bottom); }
+  .copy, .text { width: auto; max-width: 64rem; }
+  .copy { padding-top: 0; }
+  .text { margin-left: 0; }
+  .cards { grid-template-columns: 1fr 1fr; width: auto; margin: 5rem 0 0; }
+  .card { height: auto; min-height: 32rem; padding: 0 3rem 4rem; }
+  .icon { left: 3rem; }
+  .number { right: 2rem; font-size: 13rem; }
+  .card p { width: auto; margin-top: 1.6rem; }
+}
+@media (max-width: 767px) {
+  .eyebrow { margin-left: 0; }
+  .cards { margin-top: 3.4rem; }
+  .card { min-height: 30rem; padding-inline: 2.4rem; }
+  .icon { left: 2.4rem; }
+  .card h3 { white-space: normal; }
+}

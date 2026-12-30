@@ -1,0 +1,34 @@
+.columns { display: grid; grid-template-columns: 27rem 72rem; justify-content: space-between; margin-top: 11rem; padding-top: 7rem; border-top: 1px solid rgb(100 11 31 / 0.16); }
+.side { position: sticky; top: calc(var(--header-height) + 4rem); align-self: start; max-height: calc(100dvh - var(--header-height) - 6rem); overflow-y: auto; font-size: var(--fs-small); }
+.contents p { margin-bottom: 1.6rem; color: var(--wine); font-weight: 600; text-transform: uppercase; }
+.contents a { display: block; padding: 0.9rem 0; color: var(--body); line-height: 1.45; transition: color 0.3s; }
+.contents a:hover, .contents [aria-current] { color: var(--wine); }
+/* A thin rule beside the menu; the section being read is marked on it. */
+.contents ol { border-left: 1px solid rgb(100 11 31 / 0.16); }
+.contents a { position: relative; padding-left: 1.6rem; }
+.contents a::before { content: ''; position: absolute; left: -1px; top: 0.6rem; bottom: 0.6rem; width: 2px; background: var(--wine); transform: scaleY(0); transition: transform 0.4s var(--ease); }
+.contents [aria-current]::before { transform: none; }
+/* Reading text is a size larger than the rest of the site, in lines of about 75 characters. */
+.body { grid-column: 2; color: #2b2627; font-size: max(1.8rem, 17px); line-height: 1.75; }
+.body > * + * { margin-top: 2.4rem; }
+.body h2 { margin-top: 6rem; color: var(--wine); font-size: var(--fs-title); font-weight: 600; line-height: var(--lh-title); scroll-margin-top: 4rem; }
+.body h2:first-child { margin-top: 0; }
+.body h2 + * { margin-top: 1.8rem; }
+.body li { position: relative; padding-left: 2.8rem; }
+.body li + li { margin-top: 1.2rem; }
+.body li::before { content: ''; position: absolute; left: 0; top: 0.85em; width: 1.4rem; height: 1px; background: var(--wine); }
+.body blockquote { margin-block: 5.6rem; padding-left: 3.6rem; border-left: 2px solid var(--wine); color: var(--wine); font-family: var(--font-display); font-size: var(--fs-title); font-style: italic; font-weight: 500; line-height: 1.3; }
+
+@media (max-width: 1199px) {
+  .columns { grid-template-columns: 19rem minmax(0, 1fr); column-gap: 5.6rem; margin-top: 7rem; padding-top: 5.6rem; }
+}
+@media (max-width: 767px) {
+  /* Menu, text, then whatever follows the menu on larger screens. */
+  .columns { display: flex; flex-direction: column; margin-top: 4.8rem; padding-top: 4rem; }
+  .side { display: contents; }
+  .body { order: 1; }
+  .contents ~ * { order: 2; }
+  .contents { font-size: var(--fs-small); margin-bottom: 4rem; padding-bottom: 3.2rem; border-bottom: 1px solid rgb(100 11 31 / 0.16); }
+  .body h2 { margin-top: 4.8rem; }
+  .body blockquote { margin-block: 4rem; padding-left: 2.2rem; font-size: 2.6rem; }
+}

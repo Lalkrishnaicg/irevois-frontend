@@ -1,0 +1,33 @@
+.section { background: var(--blush); }
+.inner { height: 98.4rem; padding: var(--pad-top) 0 0 17.9rem; }
+.eyebrow { margin: 0 0 2.4rem 0; }
+.title { width: 70rem; }
+
+/* The dotted line. Dots and text are placed along it by --dot and --text. */
+.track { position: absolute; left: 21.9rem; top: 62.5rem; width: 114.2rem; height: 0.5rem; background: repeating-linear-gradient(90deg, var(--wine) 0 1px, transparent 1px 2.285rem); }
+.track li:nth-child(1) { --dot: 0.6rem; --text: 1.3rem; }
+.track li:nth-child(2) { --dot: 38.65rem; --text: 38rem; }
+.track li:nth-child(3) { --dot: 71.1rem; --text: 72.6rem; }
+.track li:nth-child(4) { --dot: 103.6rem; --text: 104.3rem; }
+.dot { position: absolute; left: var(--dot); top: 50%; width: 1.3rem; height: 1.3rem; margin: -0.65rem 0 0 -0.65rem; border-radius: 50%; background: var(--wine); }
+.milestone { position: absolute; left: calc(var(--text) - 15rem); top: 3rem; display: flex; flex-direction: column; align-items: center; width: 30rem; text-align: center; }
+.track li:nth-child(even) .milestone { top: auto; bottom: 5.2rem; flex-direction: column-reverse; }
+.year { padding: 0 0.05em 0.1em; background: var(--numeral); background-clip: text; color: transparent; font-family: var(--font-display); font-size: 9.6rem; font-weight: 700; line-height: 0.86; }
+.milestone h3 { color: var(--wine); font-size: var(--fs-title); font-weight: 600; line-height: var(--lh-title); white-space: nowrap; }
+.text { width: 25.8rem; margin-top: 0.9rem; color: #111; }
+.track li:nth-child(even) .text { width: 24.5rem; margin: 0 0 0.9rem; }
+
+@media (max-width: 1199px) {
+  .inner { height: auto; padding: var(--pad-top) var(--gutter) var(--pad-bottom); }
+  .title { width: auto; }
+  .track { position: relative; left: 0; top: 0; display: grid; gap: 4.4rem; width: auto; height: auto; margin-top: 5rem; padding-left: 4rem; background: repeating-linear-gradient(180deg, var(--wine) 0 1px, transparent 1px 1.6rem) 0.4rem 0 / 0.5rem 100% no-repeat; }
+  .track li { position: relative; }
+  .dot { left: -3.35rem; top: 3.4rem; }
+  .milestone, .track li:nth-child(even) .milestone { position: static; flex-direction: column; align-items: flex-start; width: auto; text-align: left; }
+  .year { padding-left: 0; font-size: 7.2rem; }
+  .milestone h3 { white-space: normal; }
+  .text, .track li:nth-child(even) .text { width: auto; margin: 0.6rem 0 0; }
+}
+@media (max-width: 767px) {
+  .eyebrow { margin-left: 0; }
+}

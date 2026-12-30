@@ -1,0 +1,12 @@
+.card { display: block; }
+.image { aspect-ratio: 466 / 255; }
+.image img { transition: scale 1.2s var(--ease); }
+.card:hover img { scale: 1.04; }
+.copy { padding: 2.6rem 2rem 0 0; color: var(--body); }
+.meta { color: var(--wine); font-size: var(--fs-small); }
+.copy h3 { margin: 1rem 0 1.4rem; color: var(--wine); font-size: var(--fs-subtitle); font-weight: 600; line-height: var(--lh-title); }
+.card:hover h3 span { background-size: 100% 1px; }
+
+@media (max-width: 767px) {
+  .copy { padding: 2rem 0 0; }
+}

@@ -1,0 +1,57 @@
+.header { position: sticky; top: calc(-1 * var(--top-strip-height)); z-index: 20; background: #fff; color: var(--wine); }
+
+/* Some designs leave out the top strip and the header lines; on the cream hero the header turns cream too. */
+:global(body:has([data-cream-hero], [data-bare-header])) .header { --top-strip-height: 0rem; }
+:global(body:has([data-cream-hero])) .header { background: var(--cream); }
+:global(body:has([data-cream-hero], [data-bare-header])) .top { display: none; }
+:global(body:has([data-cream-hero], [data-bare-header])) .main { border-color: transparent; }
+
+.top { height: var(--top-strip-height); border-bottom: 1px solid var(--line); font-size: var(--fs-micro); font-weight: 600; line-height: 1.4rem; text-transform: uppercase; }
+.topInner { display: flex; justify-content: space-between; padding: 1.65rem 10.9rem 0 10.07rem; }
+.topRight { display: flex; margin-top: -0.65rem; }
+.offices { position: relative; margin-right: 2.1rem; }
+.offices::after { content: ''; position: absolute; top: -0.45rem; right: -0.95rem; width: 1px; height: 2.1rem; background: currentColor; }
+.language { display: flex; gap: 0.75rem; margin-right: 0.75rem; }
+.language:last-child { margin-right: 0; }
+
+.main { height: var(--header-height); border-bottom: 1px solid var(--line); }
+.mainInner { height: 100%; }
+.logo { position: absolute; left: 5rem; top: 2.8rem; }
+.logo svg { display: block; width: 24.15rem; }
+.toggle { display: none; }
+
+.nav { position: absolute; left: 40.3rem; top: 4.9rem; display: flex; gap: 2.73rem; font-size: max(1.4rem, 12.5px); font-weight: 600; line-height: 1.7rem; text-transform: uppercase; white-space: nowrap; }
+.nav a { position: relative; padding-bottom: 0.4rem; }
+.nav a::before { content: ''; position: absolute; inset: -1.2rem -1.2rem -1rem; } /* larger tap area */
+.button { position: absolute; left: 126.5rem; top: 3.6rem; }
+
+@media (max-width: 1199px) {
+  .topInner { padding: 1.4rem var(--gutter) 0; }
+  .topRight { margin-top: 0; }
+  .mainInner { display: flex; align-items: center; justify-content: space-between; padding-inline: var(--gutter); }
+  .logo { position: static; }
+  .logo svg { width: 20rem; }
+  .toggle { display: grid; place-content: center; gap: 0.8rem; width: 4.8rem; height: 4.8rem; margin-right: -1rem; }
+  .toggle span { display: block; width: 2.8rem; height: 1.5px; background: var(--wine); transition: transform 0.35s var(--ease); }
+  .toggle[aria-expanded='true'] span:first-child { transform: translateY(0.48rem) rotate(45deg); }
+  .toggle[aria-expanded='true'] span:last-child { transform: translateY(-0.48rem) rotate(-45deg); }
+  .menu {
+    position: absolute;
+    inset: 100% 0 auto;
+    visibility: hidden;
+    max-height: calc(100dvh - var(--top-strip-height) - var(--header-height));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 1.6rem var(--gutter) 4rem;
+    border-bottom: 1px solid var(--line);
+    background: #fff;
+    clip-path: inset(0 0 100%);
+    transition: clip-path 0.5s var(--ease), visibility 0s 0.5s;
+  }
+  .open { visibility: visible; clip-path: inset(0 0 -1px); transition-delay: 0s; }
+  .nav { position: static; display: block; font-size: 1.6rem; }
+  .nav li { border-bottom: 1px solid #e6dadd; }
+  .nav a { display: block; padding: 1.7rem 0; }
+  .nav a::before { content: none; }
+  .button { position: static; width: 100%; margin-top: 2.8rem; }
+}
