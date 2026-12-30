@@ -1,13 +1,13 @@
-.about { display: grid; grid-template-columns: 56rem 1fr; align-items: center; gap: 7rem 8rem; padding: var(--pad-top) var(--edge) var(--pad-bottom); }
+/* .about { display: grid; grid-template-columns: 56rem 1fr; align-items: center; gap: 7rem 8rem; padding: var(--pad-top) var(--edge) var(--pad-bottom); }
 .eyebrow { margin-bottom: 2.18rem; }
 .text { margin-top: 3.4rem; color: #111; }
 .lead { display: flex; align-items: flex-start; }
 .dropCap { flex: none; width: 3.7rem; color: var(--wine); font-family: var(--font-display); font-size: 7.8rem; font-weight: 400; line-height: 7.8rem; text-indent: -0.5rem; translate: 0 0.2rem; }
 .leadText { display: block; }
-.second { margin-top: 1.65rem; }
+.second { margin-top: 1.65rem; } */
 
 /* The photo is a wide strip: this keeps both faces in the frame. */
-.image { height: 52rem; }
+/* .image { height: 52rem; }
 .image img { object-position: 61% 50%; }
 
 .stats { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); padding-top: 5.5rem; border-top: 1px solid rgb(100 11 31 / 0.16); text-align: center; }
@@ -24,4 +24,112 @@
   .image { aspect-ratio: 5 / 4; }
   .stats { gap: 1rem; }
   .stats p { max-width: 12ch; margin-inline: auto; }
+} */
+.about {
+  display: grid;
+  grid-template-columns: 56rem minmax(0, 1fr);
+  grid-template-areas: "copy text" "image stats";
+  align-items: start;
+  gap: 4rem 8rem;
+  padding: var(--pad-top) var(--edge) var(--pad-bottom);
+}
+.copy {
+  grid-area: copy;
+}
+.eyebrow {
+  margin-bottom: 2.18rem;
+}
+.text {
+  grid-area: text;
+  padding-top: 3.4rem;
+  color: #111;
+}
+.lead {
+  display: flex;
+  align-items: flex-start;
+}
+.dropCap {
+  flex: none;
+  width: 3.7rem;
+  color: var(--wine);
+  font-family: var(--font-display);
+  font-size: 7.8rem;
+  font-weight: 400;
+  line-height: 7.8rem;
+  text-indent: -0.5rem;
+  translate: 0 0.2rem;
+}
+.leadText {
+  display: block;
+}
+.second {
+  margin-top: 1.65rem;
+}
+
+/* The photo is a wide strip: this keeps both faces in the frame. */
+.image {
+  grid-area: image;
+  aspect-ratio: 390 / 121;
+}
+.image img {
+  object-position: 61% 50%;
+}
+
+.stats {
+  grid-area: stats;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding-top: 5.5rem;
+  border-top: 1px solid rgb(100 11 31 / 0.16);
+  text-align: center;
+}
+.number {
+  display: block;
+  color: var(--wine);
+  font-family: var(--font-display);
+  font-size: var(--fs-stat);
+  font-weight: 700;
+  line-height: 1;
+}
+.stats p {
+  margin-top: 1.4rem;
+  color: #3d3d3d;
+  font-size: var(--fs-small);
+  font-weight: 500;
+  line-height: var(--lh-text);
+  text-transform: uppercase;
+}
+
+@media (max-width: 1199px) {
+  .about {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4rem 5rem;
+    padding: var(--pad-top) var(--gutter) var(--pad-bottom);
+  }
+  .image {
+    aspect-ratio: 1;
+  }
+  .stats {
+    padding-top: 4rem;
+  }
+}
+@media (max-width: 767px) {
+  .about {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "copy" "text" "image" "stats";
+    gap: 4rem;
+  }
+  .text {
+    padding-top: 0;
+  }
+  .image {
+    aspect-ratio: 5 / 4;
+  }
+  .stats {
+    gap: 1rem;
+  }
+  .stats p {
+    max-width: 12ch;
+    margin-inline: auto;
+  }
 }
